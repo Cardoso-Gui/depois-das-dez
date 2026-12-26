@@ -30,11 +30,12 @@
 
   /* ---------- marca: o relógio marcando dez horas ---------- */
   .relogio { color:var(--ouro); }
-  .relogio .aro { fill:none; stroke:currentColor; stroke-width:5; }
-  .relogio .marcas { stroke:currentColor; stroke-width:4; stroke-linecap:round; opacity:.55; }
-  .relogio .ponteiro { stroke:var(--rosa); stroke-width:6; stroke-linecap:round; transform-origin:50px 50px; }
-  .relogio .hora { transform:rotate(300deg); animation:bate-hora 1.6s cubic-bezier(.3,.8,.3,1) both; }
-  .relogio .minuto { animation:bate-minuto 1.6s cubic-bezier(.3,.8,.3,1) both; }
+  /* sem seletor de ancestral: dentro de <use> só valem regras que casam com o próprio elemento do símbolo */
+  .aro { fill:none; stroke:currentColor; stroke-width:5; }
+  .marcas { fill:none; stroke:currentColor; stroke-width:4; stroke-linecap:round; opacity:.55; }
+  .ponteiro { stroke:#ff5f8f; stroke-width:6; stroke-linecap:round; transform-origin:50px 50px; }
+  .hora { transform:rotate(300deg); animation:bate-hora 1.6s cubic-bezier(.3,.8,.3,1) both; }
+  .minuto { animation:bate-minuto 1.6s cubic-bezier(.3,.8,.3,1) both; }
   @keyframes bate-hora { from { transform:rotate(0deg); } to { transform:rotate(300deg); } }
   @keyframes bate-minuto { from { transform:rotate(-720deg); } to { transform:rotate(0deg); } }
 
@@ -57,7 +58,7 @@
   .btn:focus-visible, a:focus-visible, button:focus-visible { outline:2px solid #fff; outline-offset:3px; }
 
   /* ---------- baralho da abertura ---------- */
-  .mesa { display:flex; flex-direction:column; align-items:center; gap:22px; }
+  .mesa { display:flex; flex-direction:column; align-items:center; gap:44px; padding-top:10px; }
   .baralho { position:relative; width:min(230px, 62vw); aspect-ratio:5/7; perspective:1300px; transition:transform .2s ease-out; }
   .c { position:absolute; inset:0; border-radius:22px; }
   /* verso das cartas: padrão em losango, moldura e o símbolo do jogo no centro */
@@ -137,7 +138,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior:auto; }
-    .relogio .hora, .relogio .minuto { animation:none; }
+    .hora, .minuto { animation:none; }
     .rev { opacity:1; transform:none; transition:none; }
     .c.viva, .jogo, .baralho { transition:none; }
   }
