@@ -189,7 +189,10 @@
   .vez { border-top:1px solid rgba(255,255,255,.1); padding-top:16px; display:flex; align-items:center; justify-content:center; gap:14px; text-align:left; }
   .vez .bola { width:60px; height:60px; font-size:1.5rem; background:var(--grad); color:var(--tinta); border-color:transparent; box-shadow:0 10px 28px -6px var(--c2); }
   .vez b { display:block; font-size:1.3rem; line-height:1.15; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .vez small { display:block; opacity:.55; font-size:.8rem; margin-top:2px; }
+  .vez .bola, .vez b { opacity:.45; transition:opacity .15s, transform .25s cubic-bezier(.2,.9,.3,1.6); }
+  .vez.saiu .bola, .vez.saiu b { opacity:1; }
+  .vez.saiu .bola { transform:scale(1.12); }
+  .btn.sec:disabled { opacity:.35; }
   .dupla { display:grid; grid-template-columns:1fr 1.25fr; gap:10px; }
   .dupla .btn.oculto + .btn { grid-column:1 / -1; }
   .resumo .linha { padding:9px 12px; }
@@ -240,7 +243,7 @@
     <summary>Como jogar</summary>
     <ul>
       <li><b>Na sua vez</b>, a carta traz um desafio ou uma confissão. Você cumpre, ou bebe.</li>
-      <li><b>A vez roda</b> na ordem dos nomes: sentem na mesma ordem da lista, porque as cartas falam em "pessoa à sua esquerda" e "à sua frente".</li>
+      <li><b>A vez é por sorteio</b>, a cada carta. Ninguém cai duas vezes seguidas, e ninguém joga de novo antes de todo mundo ter jogado.</li>
       <li><b>Três níveis:</b> Sóbrio, Alegre e Perdeu a Linha, cada um mais atrevido. O Sóbrio é grátis, e os outros dois fazem parte da versão completa.</li>
       <li><b>Carta com outra pessoa</b> só vale se ela topar. Se não topar, ninguém bebe por isso: tire outra.</li>
       <li><b>Cartas novas a cada partida:</b> uma carta só repete depois que o baralho inteiro já saiu.</li>
@@ -276,9 +279,9 @@
           <div class="tipo desafio" id="carta-tipo"></div>
           <div class="texto" id="carta-texto"></div>
           <div class="timer oculto" id="timer"><span id="timer-tempo" aria-live="polite"></span><button type="button" id="btn-timer">Iniciar</button></div>
-          <div class="vez">
+          <div class="vez" id="vez">
             <span class="bola" id="vez-bola" aria-hidden="true"></span>
-            <div><span class="rotulo">Vez de</span><b id="vez-nome"></b><small id="vez-depois"></small></div>
+            <div><span class="rotulo" id="vez-rotulo"></span><b id="vez-nome"></b></div>
           </div>
         </div>
         <div class="verso costas" aria-hidden="true"><svg><use href="#s-dose"/></svg></div>
@@ -480,8 +483,8 @@ function alternarTimer() {
 
 const inicial = nome => Array.from(nome.trim())[0] || '';
 const novasStats = n => ({ fez: Array(n).fill(0), bebeu: Array(n).fill(0) });
-// J.vez = de quem é a carta na tela; J.atual = carta na tela (null entre uma e outra)
-const J = { nomes: [], stats: novasStats(0), vez: 0, atual: null, desde: 0, nivel: 0, nivelInicial: 0, proximo: 0, baralho: [], total: 0 };
+// J.vez = de quem é a carta na tela; J.fila = quem ainda falta nesta volta; J.atual = carta na tela (null entre uma e outra)
+const J = { nomes: [], stats: novasStats(0), vez: 0, fila: [], rodada: 0, atual: null, desde: 0, nivel: 0, nivelInicial: 0, proximo: 0, baralho: [], total: 0 };
 
 function mostrarTela(id) {
   document.querySelectorAll('.tela').forEach(t => t.classList.toggle('ativa', t.id === id));
@@ -499,6 +502,14 @@ function pintarNivel(n) {
   $('chamas').innerHTML = NIVEIS.map((_, i) => '<svg class="' + (i <= n ? 'on' : '') + '"><use href="#s-dose"/></svg>').join('');
 }
 
+// Sorteia de quem é a próxima carta: uma volta embaralhada por vez, sem repetir quem acabou de jogar.
+function sortearVez() {
+  if (!J.fila.length) {
+    do { J.fila = embaralhar(J.nomes.map((_, i) => i)); } while (J.fila[0] === J.vez);
+  }
+  J.vez = J.fila.shift();
+}
+
 function iniciarNivel(n) {
   const nv = NIVEIS[n];
   pintarNivel(n);
@@ -511,11 +522,11 @@ function iniciarNivel(n) {
 }
 
 function proximaCarta() {
-  const carta = J.baralho.shift();
+  const carta = J.baralho.shift(), rodada = ++J.rodada;
   prepararTimer(0);
   J.atual = carta || null;
   if (!carta) return avisoDeNivel();
-  M.jogo = { nivel: J.nivel, total: J.total, baralho: [carta].concat(J.baralho), stats: J.stats, vez: J.vez }; salvar(); // para retomar se a página recarregar
+  M.jogo = { nivel: J.nivel, total: J.total, baralho: [carta].concat(J.baralho), stats: J.stats, vez: J.vez, fila: J.fila }; salvar(); // para retomar se a página recarregar
   $('pilha').dataset.n = Math.min(3, J.baralho.length);
   const feitas = J.total - J.baralho.length, n = J.nomes.length;
   $('resta').textContent = feitas + ' / ' + J.total;
@@ -525,16 +536,31 @@ function proximaCarta() {
   $('carta-texto').classList.toggle('longa', carta.t.length > 75);
   const tempo = /(\d+) segundos/.exec(carta.t);
   prepararTimer(tempo ? +tempo[1] : 0);
-  $('vez-bola').textContent = inicial(J.nomes[J.vez]);
-  $('vez-nome').textContent = J.nomes[J.vez];
-  $('vez-depois').textContent = J.baralho.length ? 'Depois: ' + J.nomes[(J.vez + 1) % n] : '';
   // na rodada bônus a carta já diz quem bebe: um botão só
   $('btn-bebi').classList.toggle('oculto', !!carta.bonus);
   $('btn-cumpri').textContent = carta.bonus ? 'Brindado' : 'Cumpri';
   $('carta').classList.remove('entra'); void $('carta').offsetWidth; $('carta').classList.add('entra');
   mostrarEstado('st-carta');
-  J.desde = Date.now();
-  bip(784, .12); vibra(30);
+
+  // roleta dos nomes: passa pela roda e para em quem foi sorteado
+  const mostrar = i => { $('vez-bola').textContent = inicial(J.nomes[i]); $('vez-nome').textContent = J.nomes[i]; };
+  const botoes = trava => { $('btn-bebi').disabled = $('btn-cumpri').disabled = trava; };
+  botoes(true);
+  $('vez-rotulo').textContent = 'Sorteando…'; $('vez').classList.remove('saiu');
+  const passos = 12; let i = 0;
+  setTimeout(function tic() {
+    if (rodada !== J.rodada) return; // a carta mudou no meio do sorteio
+    if (i >= passos) {
+      mostrar(J.vez); $('vez-rotulo').textContent = 'Vez de'; $('vez').classList.add('saiu');
+      bip(784, .16); bip(1175, .3, .13); vibra([50, 40, 140]);
+      J.desde = Date.now(); botoes(false);
+      return;
+    }
+    bip(440, .04); vibra(12);
+    mostrar((J.vez + 1 + i) % n);
+    i++;
+    setTimeout(tic, 70 + i * 12);
+  }, 520); // espera a carta terminar de virar
 }
 
 // Fecha a carta da vez ('fez' ou 'bebeu'), passa a vez e puxa a próxima.
@@ -542,7 +568,7 @@ function avancar(tipo) {
   if (!J.atual || Date.now() - J.desde < 450) return; // toque duplo não queima a carta seguinte
   if (!J.atual.bonus) J.stats[tipo][J.vez]++;
   if (tipo === 'bebeu') { bip(330, .2); vibra([60, 40, 60]); }
-  J.vez = (J.vez + 1) % J.nomes.length;
+  sortearVez();
   proximaCarta();
 }
 
@@ -551,7 +577,7 @@ function anunciar(n, rotulo) {
   const nv = NIVEIS[n];
   J.proximo = n; J.trancado = !!(nv && nv.bloqueado); J.atual = null;
   if (nv) pintarNivel(n);
-  M.jogo = nv && !J.trancado ? { anunciar: n, rotulo: rotulo, stats: J.stats, vez: J.vez } : null; salvar(); // nível trancado: mostra o convite em vez do jogo
+  M.jogo = nv && !J.trancado ? { anunciar: n, rotulo: rotulo, stats: J.stats, vez: J.vez, fila: J.fila } : null; salvar(); // nível trancado: mostra o convite em vez do jogo
   $('resta').textContent = ''; $('barra').style.width = '0';
   const tipo = J.trancado ? 'cadeado' : nv ? 'nivel' : 'fim';
   $('aviso-rotulo').textContent = J.trancado ? 'Versão completa' : rotulo;
@@ -623,7 +649,7 @@ function entrarNoJogo() {
 }
 
 function voltarAoInicio() {
-  prepararTimer(0); J.atual = null;
+  prepararTimer(0); J.atual = null; J.rodada++;
   M.jogo = null; salvar();
   if (trava) { trava.release().catch(() => {}); trava = null; }
   $('btn-continuar').classList.add('oculto');
@@ -650,13 +676,13 @@ NIVEIS.forEach((n, i) => {
 
 $('btn-comecar').addEventListener('click', () => {
   entrarNoJogo();
-  J.stats = novasStats(J.nomes.length); J.vez = 0;
+  J.stats = novasStats(J.nomes.length); J.fila = []; J.vez = -1; sortearVez();
   anunciar(J.nivelInicial, 'Nível ' + (J.nivelInicial + 1) + ' de ' + NIVEIS.length);
 });
 $('btn-continuar').addEventListener('click', () => {
   const g = M.jogo;
   entrarNoJogo();
-  J.stats = g.stats; J.vez = g.vez;
+  J.stats = g.stats; J.vez = g.vez; J.fila = g.fila || [];
   if (!g.baralho) return anunciar(g.anunciar, g.rotulo);
   pintarNivel(g.nivel); J.total = g.total; J.baralho = g.baralho.slice();
   proximaCarta();
