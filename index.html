@@ -85,8 +85,9 @@
   section { padding:clamp(30px, 6vw, 64px) 0; }
   .rotulo { font-size:.72rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--ouro); }
   section > h2 { font-size:clamp(1.8rem, 5vw, 2.7rem); margin:8px 0 24px; }
-  .rev { opacity:0; transform:translateY(26px); transition:opacity .6s ease, transform .6s ease; }
-  .rev.on { opacity:1; transform:none; }
+  /* só esconde para animar quando o script confirmou que consegue revelar depois */
+  .anima .rev { opacity:0; transform:translateY(26px); transition:opacity .6s ease, transform .6s ease; }
+  .anima .rev.on { opacity:1; transform:none; }
 
   /* ---------- vitrine ---------- */
   .jogos { display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:18px; perspective:1400px; }
@@ -139,7 +140,6 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior:auto; }
     .hora, .minuto { animation:none; }
-    .rev { opacity:1; transform:none; transition:none; }
     .c.viva, .jogo, .baralho { transition:none; }
   }
 </style>
@@ -350,6 +350,7 @@ document.querySelectorAll('.jogo').forEach(j => inclinar(j, 7));
 /* as seções aparecem conforme a página rola */
 const revs = document.querySelectorAll('.rev');
 if ('IntersectionObserver' in window && !calmo) {
+  document.documentElement.classList.add('anima');
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .15 });
   revs.forEach((r, i) => { r.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(r); });
 } else revs.forEach(r => r.classList.add('on'));
