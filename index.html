@@ -76,8 +76,8 @@
   .lado { position:absolute; inset:0; border-radius:inherit; -webkit-backface-visibility:hidden; backface-visibility:hidden; }
   .lado.verso { transform:rotateY(180deg); }
   .face { display:flex; flex-direction:column; align-items:center; text-align:center; padding:22px 18px 18px; background:linear-gradient(170deg, #2a1826, #15101c);
-          border:1.5px solid color-mix(in srgb, var(--rosa) 60%, transparent); box-shadow:0 26px 60px -18px var(--rosa); }
-  .face .tipo { font-size:.62rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; padding:6px 11px; border-radius:999px; color:var(--ouro); background:rgba(255,255,255,.07); border:1px solid var(--borda); white-space:nowrap; }
+          border:1.5px solid color-mix(in srgb, var(--c) 60%, transparent); box-shadow:0 26px 60px -18px var(--c); }
+  .face .tipo { font-size:.62rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; padding:6px 11px; border-radius:999px; color:color-mix(in srgb, var(--c) 60%, #fff); background:rgba(255,255,255,.07); border:1px solid var(--borda); white-space:nowrap; }
   .face p { flex:1; display:flex; align-items:center; font-size:clamp(1.15rem, 5.2vw, 1.42rem); line-height:1.28; text-wrap:balance; }
   .face small { font-size:.72rem; color:var(--suave); }
 
@@ -142,6 +142,8 @@
     .hora, .minuto { animation:none; }
     .c.viva, .jogo, .baralho { transition:none; }
   }
+  /* o botão de cada jogo leva a cor do jogo */
+  .jogo a.btn { background:linear-gradient(120deg, color-mix(in srgb, var(--c) 50%, #fff), var(--c)); box-shadow:0 10px 30px -8px var(--c), inset 0 1px 0 rgba(255,255,255,.35); }
 </style>
 </head>
 <body class="trancado">
@@ -200,12 +202,12 @@
 
       <div class="mesa">
         <div class="baralho" id="baralho">
-          <div class="c verso t1"><svg aria-hidden="true"><use href="#s-nunca"/></svg></div>
-          <div class="c verso t2"><svg aria-hidden="true"><use href="#s-dose"/></svg></div>
+          <div class="c verso t1" id="fundo1"><svg aria-hidden="true"><use href="#s-nunca"/></svg></div>
+          <div class="c verso t2" id="fundo2"><svg aria-hidden="true"><use href="#s-dose"/></svg></div>
           <div class="c viva" id="carta-demo" role="button" tabindex="0" aria-label="Virar a carta de exemplo">
             <div class="lado verso"><svg aria-hidden="true"><use href="#s-chama"/></svg></div>
             <div class="lado face">
-              <span class="tipo">Sem Juízo · Esquenta</span>
+              <span class="tipo" id="demo-tipo"></span>
               <p id="demo-texto" aria-live="polite"></p>
               <small>carta de exemplo</small>
             </div>
@@ -302,20 +304,38 @@ const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function liberar() { $('portao').hidden = true; document.body.classList.remove('trancado'); abrirCarta(); }
 $('btn-maior').addEventListener('click', () => { try { localStorage.setItem('ddd:maior', '1'); } catch (e) {} liberar(); });
 
-/* baralho da abertura: cartas reais do nível grátis do Sem Juízo */
-const EXEMPLOS = [
-  'Você prefere um beijo roubado ou um beijo anunciado?',
-  'O que te desarma mais rápido: a voz, o cheiro ou o olhar do outro?',
-  'Você prefere provocar ou ser provocado(a)?',
-  'Qual é o seu ponto fraco: pescoço, orelha ou cintura?',
-  'O que te dá mais vontade: um olhar, um toque ou uma frase?',
-  'Qual apelido ou palavra te deixa mole na hora?',
-  'Você prefere beijo no pescoço ou mordida na orelha?',
-  'De manhã, à tarde ou de madrugada: quando você fica mais no clima?'
+/* baralho da abertura: cartas reais do nível grátis de cada jogo. A cada carta tirada, muda o jogo. */
+const JOGOS = [
+  { tipo: 'Sem Juízo', cor: 'var(--rosa)', simbolo: '#s-chama', cartas: [
+    'Você prefere um beijo roubado ou um beijo anunciado?',
+    'O que te desarma mais rápido: a voz, o cheiro ou o olhar do outro?',
+    'Qual é o seu ponto fraco: pescoço, orelha ou cintura?',
+    'De manhã, à tarde ou de madrugada: quando você fica mais no clima?'
+  ] },
+  { tipo: 'Coragem ou Dose', cor: 'var(--ouro)', simbolo: '#s-dose', cartas: [
+    'Imite alguém da roda até adivinharem quem é.',
+    'Diga qual pessoa da roda você chamaria para esconder um corpo.',
+    'Mostre a figurinha mais usada do seu WhatsApp.',
+    'Fique sem falar a palavra "não" até a sua próxima vez. Falou, bebeu.'
+  ] },
+  { tipo: 'Mão na Consciência', cor: 'var(--roxo)', simbolo: '#s-nunca', cartas: [
+    'Eu nunca disse "estou chegando" sem ter saído de casa.',
+    'Eu nunca perdi o celular e ele estava na minha mão.',
+    'Eu nunca chamei o(a) professor(a) ou o(a) chefe de mãe ou de pai.',
+    'Eu nunca mandei um print para a própria pessoa do print.'
+  ] }
 ];
-let iExemplo = Math.floor(Math.random() * EXEMPLOS.length), virando = false;
+let iExemplo = Math.floor(Math.random() * 12), virando = false;
+// Pinta a carta da vez com o jogo dela; as duas de trás ficam com os outros dois jogos.
+function pintarExemplo() {
+  const j = iExemplo % 3, jogo = JOGOS[j];
+  const vestir = (el, g) => { el.style.setProperty('--c', g.cor); el.querySelector('use').setAttribute('href', g.simbolo); };
+  $('demo-tipo').textContent = jogo.tipo;
+  $('demo-texto').textContent = jogo.cartas[Math.floor(iExemplo / 3) % jogo.cartas.length];
+  vestir($('carta-demo'), jogo); vestir($('fundo1'), JOGOS[(j + 2) % 3]); vestir($('fundo2'), JOGOS[(j + 1) % 3]);
+}
 function abrirCarta() {
-  $('demo-texto').textContent = EXEMPLOS[iExemplo];
+  pintarExemplo();
   setTimeout(() => $('carta-demo').classList.add('aberta'), calmo ? 0 : 500);
 }
 function tirarOutra() {
@@ -323,8 +343,7 @@ function tirarOutra() {
   virando = true;
   $('carta-demo').classList.remove('aberta');           // vira de costas,
   setTimeout(() => {
-    iExemplo = (iExemplo + 1) % EXEMPLOS.length;         // troca a pergunta
-    $('demo-texto').textContent = EXEMPLOS[iExemplo];
+    iExemplo++; pintarExemplo();                         // troca de jogo e de carta
     $('carta-demo').classList.add('aberta');             // e vira de volta
     virando = false;
   }, calmo ? 0 : 520);
