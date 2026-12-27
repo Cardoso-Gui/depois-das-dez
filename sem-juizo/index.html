@@ -331,6 +331,7 @@
 // quem chega direto no jogo sem ter confirmado a idade passa antes pelo portão do site
 try { if (localStorage.getItem('ddd:maior') !== '1') location.replace('../'); } catch (e) {}
 </script>
+<script src="../js/sessao.js"></script>
 <script>
 /* ============ CONTEÚDO ============
    Carta = texto simples, ou objeto { t: texto, ... } com marcações:
@@ -416,6 +417,8 @@ const NIVEIS = [
     desafios: []
   }
 ];
+DDD.destravar('sem-juizo', NIVEIS, () => document.getElementById('tela-inicio').classList.contains('ativa')); // níveis comprados na conta
+
 
 /* ============ LÓGICA ============ */
 const $ = id => document.getElementById(id);

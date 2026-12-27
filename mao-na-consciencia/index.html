@@ -309,6 +309,7 @@
 // quem chega direto no jogo sem ter confirmado a idade passa antes pelo portão do site
 try { if (localStorage.getItem('ddd:maior') !== '1') location.replace('../'); } catch (e) {}
 </script>
+<script src="../js/sessao.js"></script>
 <script>
 /* ============ CONTEÚDO ============
    Cada carta continua a frase "Eu nunca ...". Cada partida sorteia POR_PARTIDA cartas por nível. */
@@ -383,6 +384,8 @@ const NIVEIS = [
   "cartas": []
  }
 ];
+DDD.destravar('mao-na-consciencia', NIVEIS, () => document.getElementById('tela-inicio').classList.contains('ativa')); // níveis comprados na conta
+
 
 /* ============ LÓGICA ============ */
 const $ = id => document.getElementById(id);
