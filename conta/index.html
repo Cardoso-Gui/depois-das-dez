@@ -42,6 +42,7 @@
   .fino { font-size:.78rem; color:var(--suave); }
   .btn { display:block; width:100%; text-align:center; padding:14px 22px; border-radius:999px; border:0; font:800 1rem system-ui, sans-serif; text-decoration:none; cursor:pointer; color:#1b0b12; background:var(--grad); box-shadow:0 10px 30px -10px var(--rosa); }
   .btn.sec { background:var(--vidro); color:var(--tinta); border:1px solid var(--borda); box-shadow:none; font-weight:700; }
+  .btn.perigo { background:#d8344a; color:#fff; box-shadow:none; }
   .btn:disabled { opacity:.55; cursor:default; }
   .btn.mini { width:auto; padding:9px 18px; font-size:.88rem; white-space:nowrap; }
   .btn:focus-visible, a:focus-visible, button:focus-visible { outline:2px solid #fff; outline-offset:3px; }
@@ -97,7 +98,7 @@
         <label class="campo so-novo">E-mail<input name="email" type="email" autocomplete="email" inputmode="email"></label>
         <label class="campo so-novo">Senha (8 caracteres ou mais)<span class="senha"><input name="senha" type="password" autocomplete="new-password"><button type="button">Mostrar</button></span></label>
         <label class="aceite"><input name="aceite" type="checkbox"><span>Confirmo que tenho 18 anos ou mais e que estes dados são meus.</span></label>
-        <p class="fino">CPF e data de nascimento servem para garantir uma conta por pessoa e a idade mínima. O celular serve para falar com você sobre a sua conta. Seus dados não são vendidos nem aparecem para outras pessoas.</p>
+        <p class="fino">CPF e data de nascimento servem para garantir uma conta por pessoa e a idade mínima. O celular serve para falar com você sobre a sua conta. Seus dados não são vendidos nem aparecem para outras pessoas. Veja a <a href="../privacidade/">política de privacidade</a>.</p>
         <button class="btn" id="btn-criar">Criar minha conta</button>
       </form>
       <div class="elos so-novo"><a href="./">Já tenho conta</a></div>
@@ -139,7 +140,17 @@
           <div class="junto"><label class="campo">Celular<input name="telefone" type="tel" inputmode="tel" maxlength="15" autocomplete="tel-national"></label><button class="btn sec mini" style="min-height:47px">Salvar</button></div>
         </form>
       </div>
-      <div class="elos"><button class="elo" id="btn-trocar">Trocar a senha</button><button class="elo sair">Sair da conta</button></div>
+      <div class="elos"><button class="elo" id="btn-trocar">Trocar a senha</button><button class="elo sair">Sair da conta</button><a href="../privacidade/">Privacidade</a><button class="elo" id="btn-excluir">Excluir a conta</button></div>
+    </section>
+
+    <section class="painel" id="v-excluir" hidden>
+      <h1>Excluir a conta</h1>
+      <p>Isto apaga para sempre o seu nome, CPF, nascimento, celular e e-mail, e também os <b>jogos liberados na conta</b>. Não dá para desfazer, e uma conta nova não traz os jogos de volta.</p>
+      <form id="f-excluir" novalidate>
+        <label class="campo">Digite a sua senha para confirmar<span class="senha"><input name="senha" type="password" autocomplete="current-password"><button type="button">Mostrar</button></span></label>
+        <button class="btn perigo">Excluir para sempre</button>
+      </form>
+      <button class="btn sec" id="btn-ficar">Manter a conta</button>
     </section>
   </main>
 </div>
@@ -270,6 +281,17 @@ enviar('f-telefone', async d => {
   ok(await db.from('ddd_contas').update({ telefone: soNum(d.telefone) }).eq('user_id', data.user.id));
   recado('Celular salvo.');
 });
+
+$('btn-excluir').addEventListener('click', () => { recado(''); $('f-excluir').reset(); ver('excluir'); });
+$('btn-ficar').addEventListener('click', () => { recado(''); ver('conta'); });
+enviar('f-excluir', async d => {
+  const { error } = await db.auth.signInWithPassword({ email: $('d-email').textContent, password: d.senha });
+  if (error && error.code === 'invalid_credentials') return recado('Senha incorreta. A conta não foi excluída.', true);
+  if (error) throw error;
+  ok(await db.rpc('ddd_excluir_conta'));
+  await db.auth.signOut({ scope: 'local' }).catch(() => {});
+  DDD.esquecerCartas(); $('f-excluir').reset(); ver('entrar'); recado('Conta excluída. Seus dados foram apagados.');
+}, true);
 
 $('btn-trocar').addEventListener('click', () => { recado(''); ver('senha'); });
 document.querySelectorAll('.sair').forEach(b => b.addEventListener('click', async () => {
