@@ -54,7 +54,7 @@
   .tela.ativa { display:flex; }
 
   h1, .nivel-nome, .aviso-nivel .grande, .texto { font-family:'Fraunces', Georgia, 'Times New Roman', serif; font-weight:600 !important; }
-  h1 { font-size:clamp(2.3rem, 11.5vw, 3.3rem); line-height:.95; letter-spacing:-.03em; text-align:center; margin-top:18px;
+  h1 { font-size:clamp(1.9rem, 9.4vw, 3rem); line-height:.95; letter-spacing:-.03em; text-align:center; margin-top:18px;
        background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
   h1 small { display:block; font-size:.42em; font-weight:500; letter-spacing:.02em; color:#fdf3ee; opacity:.85; margin:.25em 0; -webkit-text-fill-color:#fdf3ee; }
   .sub { text-align:center; opacity:.65; font-size:.95rem; margin-bottom:6px; }
@@ -110,7 +110,7 @@
   .simbolo { fill:none; stroke:currentColor; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
   /* o monte: as cartas que ainda faltam aparecem empilhadas atrás da carta da vez */
   .monte { position:relative; flex:1 1 auto; min-height:280px; max-height:600px; margin:auto 0 32px; perspective:1400px; }
-  #tela-jogo.ativa { height:100vh; height:100dvh; }
+  #tela-jogo.ativa, #tela-inicio.ativa { height:100vh; height:100dvh; }
   .pilha i { position:absolute; inset:0; border-radius:28px; transform-origin:50% 100%; transition:transform .35s ease, opacity .35s; }
   .pilha i:nth-child(1) { transform:translateY(9px) scale(.95); z-index:3; }
   .pilha i:nth-child(2) { transform:translateY(18px) scale(.9); opacity:.75; z-index:2; }
@@ -126,20 +126,31 @@
   .texto { flex:1; display:flex; align-items:center; justify-content:center; font-size:clamp(1.45rem, 6.4vw, 1.9rem); font-weight:650; line-height:1.32; letter-spacing:-.01em; padding:22px 2px; text-wrap:balance; min-height:0; white-space:pre-line; }
   .texto.longa { font-size:clamp(1.15rem, 5vw, 1.45rem); }
 
-  .sorteio { border-top:1px solid rgba(255,255,255,.1); padding-top:14px; }
-  .fichas { display:flex; justify-content:center; gap:26px; margin-top:18px; }
-  .ficha { width:112px; display:flex; flex-direction:column; align-items:center; gap:12px; opacity:.4; transition:opacity .12s; }
-  .nomej { max-width:100%; font-size:.85rem; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .ficha.acesa { opacity:1; }
-  .ficha.acesa .bola { background:rgba(255,255,255,.24); box-shadow:0 0 0 6px rgba(255,255,255,.08), 0 0 28px rgba(255,255,255,.3); }
-  .ficha.vence { opacity:1; }
-  .ficha.vence .bola { background:var(--grad); color:var(--tinta); border-color:transparent; transform:scale(1.12); box-shadow:0 0 0 5px color-mix(in srgb, var(--c2) 25%, transparent), 0 10px 28px -4px var(--c2); }
 
+  /* sorteio: a roleta passa pelos nomes e para em quem saiu (o mesmo modelo nos três jogos) */
+  .vez { border-top:1px solid rgba(255,255,255,.1); padding-top:16px; display:flex; align-items:center; justify-content:center; gap:14px; text-align:left; }
+  .vez .bola { width:60px; height:60px; font-size:1.5rem; background:var(--grad); color:var(--tinta); border-color:transparent; box-shadow:0 10px 28px -6px var(--c2); }
+  .vez b { display:block; font-size:1.3rem; line-height:1.15; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .vez .bola, .vez b { opacity:.45; transition:opacity .15s, transform .25s cubic-bezier(.2,.9,.3,1.6); }
+  .vez.saiu .bola, .vez.saiu b { opacity:1; }
+  .vez.saiu .bola { transform:scale(1.12); }
+  /* rodapé da carta: dois botões lado a lado, o secundário à esquerda */
+  .dupla { display:grid; grid-template-columns:1fr 1.25fr; gap:10px; }
+  .dupla .btn.oculto + .btn { grid-column:1 / -1; }
+  .btn.sec:disabled { opacity:.35; }
+  /* tela inicial sem rolagem: nível de partida sempre à vista e "Como jogar" numa folha por cima */
+  #seg-nivel button { font-size:.82rem; padding:10px 4px; line-height:1.15; display:flex; align-items:center; justify-content:center; gap:5px; }
+  #seg-nivel svg { width:13px; height:13px; flex:none; }
+  .elo { align-self:center; background:none; border:0; color:#fdf3ee; opacity:.75; font:inherit; font-size:.9rem; text-decoration:underline; text-underline-offset:3px; padding:6px 10px; cursor:pointer; }
+  .folha { position:fixed; inset:0; z-index:5; display:grid; place-items:center; padding:18px; background:rgba(5,3,8,.74); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  .folha .vidro { width:100%; max-width:420px; max-height:100%; overflow:auto; background:color-mix(in srgb, var(--bg) 90%, #fff); gap:14px; padding:20px; }
+  .folha h2 { font-family:'Fraunces', Georgia, serif; font-weight:600; font-size:1.5rem; color:var(--c1); }
+  .folha ul { list-style:none; display:flex; flex-direction:column; gap:10px; font-size:.93rem; line-height:1.4; opacity:.92; }
+  .folha li b { color:var(--c1); }
   .timer { display:flex; align-items:center; justify-content:center; gap:12px; margin:-6px 0 18px; }
   .timer span { font-size:1.9rem; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.02em; min-width:3.2ch; }
   .timer.fim span { color:var(--c1); animation:pulsa .6s ease-in-out 4; }
   .timer button { padding:10px 20px; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:#fdf3ee; font:700 .9rem inherit; font-family:inherit; cursor:pointer; }
-  .pular { background:none; border:0; color:#fdf3ee; opacity:.6; font-size:.9rem; font-family:inherit; text-decoration:underline; text-underline-offset:3px; padding:14px; margin:4px auto 0; display:block; cursor:pointer; }
 
   /* aviso de troca de nível */
   /* troca de nível: a cor do nível toma a tela e o nome cresce */
@@ -166,13 +177,6 @@
   .resumo small { opacity:.7; font-size:.86rem; }
   .resumo .destaque { font-size:.9rem; opacity:.85; }
 
-  details.vidro { gap:0; }
-  details summary { cursor:pointer; font-weight:700; list-style:none; display:flex; justify-content:space-between; align-items:center; }
-  details summary::-webkit-details-marker { display:none; }
-  details summary::after { content:'+'; font-size:1.3rem; font-weight:400; color:var(--c1); }
-  details[open] summary::after { content:'–'; }
-  details ul { list-style:none; margin-top:12px; display:flex; flex-direction:column; gap:10px; font-size:.93rem; line-height:1.4; opacity:.9; }
-  details li b { color:var(--c1); }
   .voltar { align-self:flex-start; color:#fdf3ee; opacity:.6; font-size:.85rem; text-decoration:none; margin-bottom:-8px; }
   .seg button:disabled { opacity:.35; cursor:default; }
   /* janela baixa (celular pequeno ou navegador do computador): tudo encolhe um pouco para caber sem rolar */
@@ -184,10 +188,20 @@
     .texto.longa { font-size:clamp(1.02rem, 4.5vw, 1.25rem); }
     .timer { margin:-4px 0 10px; }
     .rodape { padding-top:10px; }
+    h1 { margin-top:2px; font-size:clamp(2rem, 9.5vw, 2.7rem); }
+    .sub { font-size:.84rem; margin-bottom:0; }
+    .vidro { padding:12px; gap:8px; border-radius:18px; }
+    .jog { padding:12px 10px 10px; } .jog .bola { width:46px; height:46px; font-size:1.2rem; }
+    input[type=text], .jog input[type=text] { padding:10px 12px; }
+    .aviso-nivel { gap:8px; }
+    .aviso-nivel .emblema { min-height:44px; } .aviso-nivel .emblema svg, .aviso-nivel .emblema svg:nth-child(2) { width:40px; height:40px; }
+    .aviso-nivel .grande { font-size:clamp(2.1rem, 10.5vw, 3rem); }
+    .aviso-nivel p { font-size:.9rem; margin-bottom:4px; }
+    .resumo { gap:6px; margin:0 0 4px; } .resumo .linha { padding:6px 10px; } .resumo .bola { width:32px; height:32px; font-size:.9rem; }
     .btn { padding:15px; }
-    .pular { padding:8px; margin-top:2px; }
-    .ficha { gap:8px; } .fichas { margin-top:12px; }
-    .bola { width:46px; height:46px; font-size:1.1rem; }
+    .vez { padding-top:10px; }
+    .vez .bola { width:46px; height:46px; font-size:1.15rem; }
+    .vez b { font-size:1.12rem; }
   }
   /* tela inicial: os botões ficam sempre à mão, presos embaixo, nos três jogos */
   #tela-inicio .acoes { position:sticky; bottom:max(16px, env(safe-area-inset-bottom)); }
@@ -196,23 +210,23 @@
   @media (prefers-reduced-motion: reduce) { .luz, .carta.entra, .aviso-nivel *, .resumo { animation:none; } .aviso-nivel::before { animation:none; opacity:.5; } .brasas { display:none; } }
 
   /* Coragem ou Dose: roda de jogadores, vez na carta e placar */
-  .lista { display:flex; flex-direction:column; gap:8px; }
-  .linha-j { display:flex; align-items:center; gap:10px; }
-  .linha-j .bola { width:42px; height:42px; font-size:1.05rem; background:var(--grad); color:var(--tinta); border-color:transparent; }
-  .linha-j input[type=text] { flex:1; min-width:0; padding:12px 14px; }
-  .tirar { width:38px; height:38px; flex:none; border-radius:50%; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.06); color:#fdf3ee; font-size:1.25rem; line-height:1; cursor:pointer; }
+  /* a roda em duas colunas, para caber até 10 nomes sem rolar a página */
+  .roda { flex:0 1 auto; min-height:150px; }
+  .lista { display:grid; grid-template-columns:1fr 1fr; gap:8px; overflow:auto; min-height:0; }
+  .linha-j { display:flex; align-items:center; gap:6px; min-width:0; }
+  .linha-j .bola { width:32px; height:32px; font-size:.9rem; background:var(--grad); color:var(--tinta); border-color:transparent; }
+  .linha-j input[type=text] { flex:1; min-width:0; padding:9px 10px; font-size:.95rem; border-radius:12px; }
+  .tirar { width:26px; height:26px; flex:none; border-radius:50%; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.06); color:#fdf3ee; font-size:1rem; line-height:1; padding:0; cursor:pointer; }
+  .mais { padding:9px !important; }
+  .op { flex-direction:row; align-items:center; justify-content:space-between; } .op .seg { flex:0 1 230px; } .op .seg button { padding:9px 6px; font-size:.86rem; }
+  .resumo.duas { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .resumo.duas .destaque { grid-column:1 / -1; }
+  .resumo.duas .linha { padding:6px 8px; gap:8px; min-width:0; } .resumo.duas .bola { width:30px; height:30px; font-size:.85rem; } .resumo.duas small { font-size:.76rem; white-space:nowrap; }
+  .resumo.duas b { font-size:.92rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .resumo.duas .linha > div { min-width:0; }
+  #tela-inicio { gap:12px; }
+  @media (max-height:680px) { .resumo.duas { gap:5px; } .resumo.duas .linha { padding:4px 8px; } .resumo.duas ~ .btn { padding:13px; } #st-aviso .resumo.duas { margin:0; } .aviso-nivel:has(.resumo.duas:not(.oculto)) .emblema { display:none; } }
   .tirar:disabled { opacity:.2; cursor:default; }
   .mais { padding:12px; border-radius:14px; border:1.5px dashed rgba(255,255,255,.22); background:none; color:#fdf3ee; font:700 .92rem inherit; font-family:inherit; cursor:pointer; opacity:.85; }
   .alerta { font-size:.78rem; opacity:.6; text-align:center; line-height:1.4; }
-  .vez { border-top:1px solid rgba(255,255,255,.1); padding-top:16px; display:flex; align-items:center; justify-content:center; gap:14px; text-align:left; }
-  .vez .bola { width:60px; height:60px; font-size:1.5rem; background:var(--grad); color:var(--tinta); border-color:transparent; box-shadow:0 10px 28px -6px var(--c2); }
-  .vez b { display:block; font-size:1.3rem; line-height:1.15; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .vez .bola, .vez b { opacity:.45; transition:opacity .15s, transform .25s cubic-bezier(.2,.9,.3,1.6); }
-  .vez.saiu .bola, .vez.saiu b { opacity:1; }
-  .vez.saiu .bola { transform:scale(1.12); }
-  .btn.sec:disabled { opacity:.35; }
-  .dupla { display:grid; grid-template-columns:1fr 1.25fr; gap:10px; }
-  .dupla .btn.oculto + .btn { grid-column:1 / -1; }
   .resumo .linha { padding:9px 12px; }
   .resumo .bola { width:40px; height:40px; font-size:1rem; }
   .resumo .destaque { margin-top:4px; }
@@ -236,15 +250,15 @@
 <main class="tela ativa" id="tela-inicio">
   <a class="voltar" href="../">← Depois das Dez</a>
   <h1>Coragem ou Dose</h1>
-  <p class="sub"><em>fez, passou. recusou, bebeu.</em><br>Jogo de bebida para a roda de amigos, em três níveis.</p>
+  <p class="sub"><em>fez, passou. recusou, bebeu.</em></p>
 
-  <div class="vidro">
+  <div class="vidro roda">
     <span class="rotulo">Quem está na roda (3 a 10)</span>
     <div class="lista" id="lista"></div>
     <button type="button" class="mais" id="btn-mais">+ Adicionar jogador</button>
   </div>
 
-  <div class="vidro">
+  <div class="vidro op">
     <span class="rotulo">Quem recusa bebe</span>
     <div class="seg" id="seg-medida">
       <button type="button" data-medida="dose" aria-pressed="true">Uma dose</button>
@@ -252,22 +266,11 @@
     </div>
   </div>
 
-  <details class="vidro">
-    <summary><span>Começar em: <b id="nivel-ini">Sóbrio</b></span></summary>
-    <div class="seg" id="seg-nivel" style="margin-top:12px"></div>
-  </details>
-
-  <details class="vidro">
-    <summary>Como jogar</summary>
-    <ul>
-      <li><b>Na sua vez</b>, a carta traz um desafio ou uma confissão. Você cumpre, ou bebe.</li>
-      <li><b>A vez é por sorteio</b>, a cada carta. Ninguém cai duas vezes seguidas, e ninguém joga de novo antes de todo mundo ter jogado.</li>
-      <li><b>Três níveis:</b> Sóbrio, Alegre e Perdeu a Linha, cada um mais atrevido. O Sóbrio é grátis, e os outros dois fazem parte da versão completa.</li>
-      <li><b>Carta com outra pessoa</b> só vale se ela topar. Se não topar, ninguém bebe por isso: tire outra.</li>
-      <li><b>Cartas novas a cada partida:</b> uma carta só repete depois que o baralho inteiro já saiu.</li>
-      <li><b>Água vale.</b> Quem não bebe álcool ou vai dirigir joga com água ou refrigerante.</li>
-    </ul>
-  </details>
+  <div class="vidro">
+    <span class="rotulo">Começar em</span>
+    <div class="seg" id="seg-nivel"></div>
+  </div>
+  <button type="button" class="elo" id="btn-como">Como jogar</button>
 
   <p class="alerta">Para maiores de 18 anos. Beba com moderação. Se beber, não dirija.</p>
 
@@ -276,6 +279,22 @@
     <button class="btn" id="btn-comecar">Começar</button>
   </div>
 </main>
+
+<!-- COMO JOGAR: folha por cima da tela inicial -->
+<div class="folha oculto" id="como" role="dialog" aria-modal="true" aria-labelledby="como-titulo">
+  <div class="vidro">
+    <h2 id="como-titulo">Como jogar</h2>
+    <ul>
+      <li><b>Na sua vez</b>, a carta traz um desafio ou uma confissão. Você cumpre, ou bebe.</li>
+      <li><b>A vez é por sorteio</b>, a cada carta. Ninguém cai duas vezes seguidas, e ninguém joga de novo antes de todo mundo ter jogado.</li>
+      <li><b>Três níveis:</b> Sóbrio, Alegre e Perdeu a Linha, cada um mais atrevido. O Sóbrio é grátis, e os outros dois fazem parte da versão completa.</li>
+      <li><b>Carta com outra pessoa</b> só vale se ela topar. Se não topar, ninguém bebe por isso: tire outra.</li>
+      <li><b>Cartas novas a cada partida:</b> uma carta só repete depois que o baralho inteiro já saiu.</li>
+      <li><b>Água vale.</b> Quem não bebe álcool ou vai dirigir joga com água ou refrigerante.</li>
+    </ul>
+    <button type="button" class="btn" id="btn-entendi">Entendi</button>
+  </div>
+</div>
 
 <!-- TELA DE JOGO -->
 <main class="tela" id="tela-jogo">
@@ -613,13 +632,14 @@ function placar(fim) {
   const un = k => k + ' ' + (M.medida === 'gole' ? 'gole' : 'dose') + (k === 1 ? '' : 's');
   r.textContent = '';
   r.classList.toggle('oculto', !total);
+  const cheio = J.nomes.length > 5; r.classList.toggle('duas', cheio);
   if (!total) return;
   const ordem = J.nomes.map((_, i) => i).sort((a, b) => s.bebeu[b] - s.bebeu[a] || s.fez[b] - s.fez[a]);
   ordem.forEach(i => {
     const linha = document.createElement('div'), bola = document.createElement('span'), txt = document.createElement('div'), nome = document.createElement('b'), det = document.createElement('small');
     linha.className = 'linha'; bola.className = 'bola'; bola.textContent = inicial(J.nomes[i]);
     nome.textContent = J.nomes[i];
-    det.textContent = 'bebeu ' + un(s.bebeu[i]) + ' · cumpriu ' + s.fez[i];
+    det.textContent = 'bebeu ' + (cheio ? s.bebeu[i] : un(s.bebeu[i])) + ' · cumpriu ' + s.fez[i];
     txt.append(nome, det); linha.append(bola, txt); r.append(linha);
   });
   if (!fim) return;
@@ -675,6 +695,8 @@ function voltarAoInicio() {
 }
 
 /* ============ EVENTOS ============ */
+$('btn-como').addEventListener('click', () => $('como').classList.remove('oculto'));
+$('como').addEventListener('click', e => { if (e.target.id === 'como' || e.target.id === 'btn-entendi') $('como').classList.add('oculto'); });
 $('btn-mais').addEventListener('click', () => { linhaJogador(''); $('lista').lastChild.querySelector('input').focus(); });
 
 $('seg-medida').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
@@ -684,9 +706,9 @@ $('seg-medida').querySelectorAll('button').forEach(b => b.addEventListener('clic
 
 NIVEIS.forEach((n, i) => {
   const b = document.createElement('button');
-  b.type = 'button'; b.textContent = n.bloqueado ? n.nome + ' · completo' : n.nome; b.disabled = !!n.bloqueado; b.setAttribute('aria-pressed', i === 0);
+  b.type = 'button'; b.textContent = n.nome; if (n.bloqueado) b.insertAdjacentHTML('beforeend', '<svg aria-label="versão completa"><use href="#s-cadeado"/></svg>'); b.disabled = !!n.bloqueado; b.setAttribute('aria-pressed', i === 0);
   b.addEventListener('click', () => {
-    J.nivelInicial = i; $('nivel-ini').textContent = n.nome;
+    J.nivelInicial = i;
     $('seg-nivel').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   });
   $('seg-nivel').appendChild(b);
