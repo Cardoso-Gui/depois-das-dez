@@ -749,6 +749,9 @@ $('btn-sair').addEventListener('click', () => { if (confirm('Sair do jogo e volt
 if (M.medida === 'gole') $('seg-medida').querySelector('[data-medida=gole]').click();
 // só oferece continuar se a roda guardada ainda é a da partida
 if (M.jogo && M.jogo.stats.fez.length === $('lista').children.length) $('btn-continuar').classList.remove('oculto');
+
+// veio de Meus jogos com ?continuar: volta direto para a partida parada
+if (new URLSearchParams(location.search).has('continuar') && !$('btn-continuar').classList.contains('oculto')) $('btn-continuar').click();
 </script>
 </body>
 </html>

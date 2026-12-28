@@ -50,51 +50,47 @@
   .elos a, .elo { color:var(--tinta); opacity:.85; text-underline-offset:3px; padding:5px 0; background:none; border:0; font:inherit; text-decoration:underline; cursor:pointer; }
   .recado { padding:11px 14px; border-radius:14px; font-size:.92rem; background:rgba(255,196,107,.1); border:1px solid rgba(255,196,107,.35); }
   .recado.erro { background:rgba(255,95,95,.12); border-color:rgba(255,123,123,.5); }
-  header .marca { align-self:center; }
-  header { display:flex; align-items:center; justify-content:space-between; min-height:40px; }
-  /* minha conta: as cartas dos jogos na mesa, os dados em segundo plano */
-  body[data-ver=conta] .pagina, body[data-ver=dados] .pagina { max-width:1120px; }
-  .marca { white-space:nowrap; } nav { display:flex; gap:8px; }
-  @media (max-width:430px) { header .marca { font-size:1rem; gap:6px; } header .marca svg { width:24px; height:24px; } nav { gap:6px; } nav .btn.mini { padding:8px 12px; font-size:.82rem; } } #v-dados { width:100%; max-width:480px; margin:0 auto; }
-  #v-conta { display:flex; flex-direction:column; gap:clamp(16px, 4vh, 44px); }
-  .ola h1 { font-size:clamp(2.1rem, 8.5vw, 2.7rem); }
-  .ola em { font-style:normal; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .ola p { text-wrap:balance; margin-top:6px; color:var(--suave); }
-  /* celular: um jogo por linha */
-  .mao { display:flex; flex-direction:column; gap:clamp(12px, 2.6vh, 24px); }
-  .mao a { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:16px; text-decoration:none; }
-  .mao .verso { width:clamp(66px, 11.5vh, 100px); transition:transform .35s cubic-bezier(.3,.7,.3,1), box-shadow .35s; } .mao a:nth-child(odd) .verso { transform:rotate(-4deg); } .mao a:nth-child(even) .verso { transform:rotate(4deg); }
-  .mao .verso b { display:none; }
-  .info { min-width:0; display:flex; flex-direction:column; gap:3px; } .info .nome { font:600 1.2rem/1.12 'Fraunces', Georgia, serif; } .info small { color:var(--suave); font-size:.82rem; }
-  .niveis { display:flex; flex-wrap:wrap; gap:0 9px; margin-top:3px; font-size:.78rem; font-weight:700; color:color-mix(in srgb, var(--c) 62%, #fff); }
-  .niveis > span { display:inline-flex; align-items:center; gap:3px; white-space:nowrap; } .niveis svg { width:12px; height:12px; } .fechado { color:var(--suave); font-weight:500; }
-  .jogar { padding:10px 15px; border-radius:999px; font-weight:800; font-size:.88rem; color:#140c1c; background:linear-gradient(120deg, color-mix(in srgb, var(--c) 50%, #fff), var(--c)); }
-  .verso { position:relative; aspect-ratio:5/7; border-radius:clamp(14px, 4vw, 22px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8%; padding:12%; color:color-mix(in srgb, var(--c) 60%, #fff);
-           background:repeating-linear-gradient(45deg, rgba(255,255,255,.055) 0 2px, transparent 2px 13px), repeating-linear-gradient(-45deg, rgba(255,255,255,.055) 0 2px, transparent 2px 13px), linear-gradient(160deg, color-mix(in srgb, var(--c) 30%, #161222), #14111f 75%);
-           border:1.5px solid color-mix(in srgb, var(--c) 45%, transparent); }
-  .completo .verso { background:repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 2px, transparent 2px 13px), repeating-linear-gradient(-45deg, rgba(255,255,255,.06) 0 2px, transparent 2px 13px), linear-gradient(160deg, color-mix(in srgb, var(--c) 72%, #161222), color-mix(in srgb, var(--c) 22%, #14111f) 80%);
-           border-color:var(--c); color:#fff; box-shadow:0 22px 46px -18px var(--c); }
-  .verso::after { content:''; position:absolute; inset:clamp(5px, 1.4vw, 9px); border-radius:clamp(10px, 3vw, 15px); border:1px solid color-mix(in srgb, var(--c) 45%, transparent); pointer-events:none; }
-  .verso svg { width:52%; aspect-ratio:1; } .simbolo { fill:none; stroke:currentColor; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
-  .verso b { font-family:'Fraunces', Georgia, serif; font-weight:600; font-size:clamp(.92rem, 3.9vw, 1.45rem); line-height:1.12; letter-spacing:-.01em; min-height:2.24em; display:grid; place-items:center; color:var(--tinta); }
-  .dados { border:1px solid var(--borda); background:var(--vidro); border-radius:22px; padding:16px 20px; }
-  .dados dl > div { display:flex; align-items:center; gap:14px; min-height:42px; font-size:.95rem; } .dados dl > div + div { border-top:1px solid rgba(255,255,255,.07); }
-  dt { color:var(--suave); width:6.4em; flex:none; } dd { flex:1; min-width:0; overflow-wrap:anywhere; }
-  .dados form { padding-top:12px; border-top:1px solid rgba(255,255,255,.07); }
-  .rodape { font-size:.85rem; }
-  /* tela larga: as três cartas grandes, abertas na mesa */
+  /* cabeçalho: marca, abas e sair */
+  header { display:grid; grid-template-columns:1fr auto; align-items:center; gap:14px; min-height:40px; } header .marca { align-self:center; justify-self:start; white-space:nowrap; }
+  nav { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--borda); grid-column:1 / -1; grid-row:2; }
+  nav button { padding:10px 20px; border:0; border-radius:999px; background:none; color:var(--suave); font:700 .95rem system-ui, sans-serif; cursor:pointer; white-space:nowrap; } nav button[aria-current] { background:var(--tinta); color:#17121f; } nav button:not([aria-current]):hover { color:var(--tinta); }
+  body[data-ver=conta] .pagina, body[data-ver=dados] .pagina { max-width:1080px; }
+  #v-conta, #v-dados { display:flex; flex-direction:column; gap:clamp(12px, 2.4vh, 30px); } body[data-ver=conta] main, body[data-ver=dados] main { justify-content:flex-start; padding-top:clamp(14px, 3vh, 40px); }
+  .titulo h1 { font-size:clamp(1.7rem, 4.6vw, 2.6rem); } .titulo p { color:var(--suave); margin-top:4px; }
+  .acoes { display:flex; gap:8px; } .acoes .btn { flex:1; width:auto; padding:11px 12px; font-size:.95rem; white-space:nowrap; } .acoes .btn.sec { flex:0 0 auto; }
+  /* tocar em qualquer lugar do jogo abre; os links menores ficam por cima */
+  .jogo { position:relative; cursor:pointer; } .jogo .btn:not(.sec)::after { content:''; position:absolute; inset:0; } .jogo .btn.sec, .estado a { position:relative; z-index:1; }
+  .jogo:has(.btn:not(.sec):focus-visible) { outline:2px solid #fff; outline-offset:3px; }
+  /* jogos: no celular a arte fica do lado; na tela larga, em cima, como na vitrine do site */
+  .mao { display:grid; gap:12px; }
+  .jogo { display:grid; grid-template-columns:clamp(84px, 25vw, 120px) 1fr; border-radius:22px; overflow:hidden; background:rgba(255,255,255,.05); border:1px solid color-mix(in srgb, var(--c) 38%, transparent); }
+  .jogo .verso { display:grid; place-items:center; color:#fff; background:repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 2px, transparent 2px 13px), repeating-linear-gradient(-45deg, rgba(255,255,255,.06) 0 2px, transparent 2px 13px), linear-gradient(160deg, color-mix(in srgb, var(--c) 78%, #161222), color-mix(in srgb, var(--c) 28%, #14111f)); }
+  .jogo .verso svg { width:52%; aspect-ratio:1; } .simbolo { fill:none; stroke:currentColor; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
+  .info { padding:13px 15px 14px; display:flex; flex-direction:column; gap:3px; min-width:0; } .info h2 { font-size:1.28rem; }
+  .para { font-size:.82rem; color:color-mix(in srgb, var(--c) 60%, #fff); font-weight:700; } .sobre { font-size:.88rem; color:rgba(244,239,230,.82); line-height:1.35; } .estado { font-size:.8rem; color:var(--suave); }
+  .info .acoes { margin-top:7px; gap:7px; } .info .acoes .btn.sec { font-size:.85rem; }
+  .jogo .btn:not(.sec) { background:linear-gradient(120deg, color-mix(in srgb, var(--c) 50%, #fff), var(--c)); box-shadow:none; }
+  @media (max-width:819px) and (max-height:720px) { .sobre { display:none; } .info { padding:9px 13px 10px; } .mao { gap:9px; } .pagina { padding-top:12px; padding-bottom:12px; } header { gap:10px; } .titulo p { font-size:.9rem; } .info .acoes { margin-top:5px; } .info .acoes .btn { padding-top:9px; padding-bottom:9px; } }
+  @media (max-width:379px) { .jogo { grid-template-columns:72px 1fr; } .info .acoes .btn { padding-left:9px; padding-right:9px; } .info .acoes .btn.sec { font-size:.8rem; } }
+  /* meus dados */
+  .fichas { display:grid; gap:12px; }
+  .ficha { border:1px solid var(--borda); background:var(--vidro); border-radius:22px; padding:15px 18px 6px; } .ficha h2 { padding-bottom:6px; }
+  .item { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:58px; border-top:1px solid rgba(255,255,255,.08); } .item > div { min-width:0; overflow-wrap:anywhere; }
+  .item small { display:block; color:var(--suave); font-size:.8rem; } .item b { font-weight:600; font-size:1rem; } .fixo { font-size:.8rem; color:var(--suave); white-space:nowrap; }
+  .ficha form { padding:4px 0 14px; } .ficha form .acoes { justify-content:flex-end; } .ficha form .acoes .btn { flex:0 0 auto; padding:11px 22px; }
+  .fim { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; font-size:.86rem; color:var(--suave); } .fim > div { display:flex; flex-wrap:wrap; gap:0 20px; align-items:center; } .fim .elo { padding:0; } .fim #btn-excluir { color:#ff9aa6; opacity:1; }
+  @media (max-width:819px) and (max-height:720px) { .ficha { padding:10px 16px 2px; } .ficha h2 { font-size:1.05rem; padding-bottom:3px; } .item { min-height:46px; } .item small { font-size:.74rem; line-height:1.2; } .item b { font-size:.95rem; line-height:1.25; } .item .btn.mini { padding:7px 14px; font-size:.82rem; } .fichas { gap:9px; } .fim { font-size:.8rem; gap:4px 20px; } }
   @media (min-width:820px) {
-    .ola { text-align:center; } .ola h1 { font-size:clamp(2.6rem, 7.4vh, 4.2rem); } .ola p { font-size:1.12rem; }
-    .mao { flex-direction:row; justify-content:center; gap:clamp(12px, 5vw, 84px); }
-    .mao a { --l:min(262px, 31vh); width:max(var(--l), 268px); display:flex; flex-direction:column; gap:0; text-align:center; }
-    .mao .verso { width:var(--l); align-self:center; } .mao .verso b { text-wrap:balance; } .mao .verso b { display:grid; }
-    .mao a:nth-child(1) .verso { transform:rotate(-5deg) translateY(10px); } .mao a:nth-child(2) .verso { transform:none; } .mao a:nth-child(3) .verso { transform:rotate(5deg) translateY(10px); }
-    .mao a:hover .verso, .mao a:focus-visible .verso { transform:translateY(-12px) scale(1.03); }
-    .info { align-items:center; margin:clamp(22px, 4vh, 36px) 0 clamp(12px, 2vh, 18px); } .info .nome { display:none; } .info small { font-size:.92rem; } .niveis { justify-content:center; font-size:.86rem; }
-    .jogar { padding:12px 34px; font-size:1rem; }
+    header { grid-template-columns:1fr auto 1fr; } nav { grid-column:2; grid-row:1; } header .sair { justify-self:end; }
+    body[data-ver=conta] main, body[data-ver=dados] main { padding-top:clamp(12px, 6.5vh, 90px); } .info .acoes .btn.sec { font-size:.95rem; }
+    .mao { grid-template-columns:repeat(3, 1fr); gap:22px; }
+    .jogo { grid-template-columns:1fr; grid-template-rows:auto 1fr; border-radius:26px; transition:transform .25s, box-shadow .25s; } .jogo:hover { transform:translateY(-5px); box-shadow:0 26px 50px -26px var(--c); }
+    .jogo .verso { height:clamp(130px, 28vh, 300px); } .jogo .verso svg { width:auto; height:56%; }
+    .info { padding:20px 22px 22px; gap:6px; } .info h2 { font-size:1.55rem; } .para { font-size:.9rem; } .sobre { font-size:1rem; line-height:1.45; } .estado { font-size:.88rem; margin-top:auto; padding-top:8px; }
+    .acoes .btn { font-size:1rem; padding:13px 18px; }
+    .fichas { grid-template-columns:1fr 1fr; gap:22px; align-items:start; } .ficha { padding:22px 26px 10px; border-radius:26px; } .ficha h2 { font-size:1.35rem; padding-bottom:10px; } .item { min-height:72px; } .item b { font-size:1.08rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .mao .verso { transition:none; } }
-  .junto { display:flex; gap:8px; align-items:flex-end; } .junto .campo { flex:1; }
+  @media (prefers-reduced-motion: reduce) { .jogo { transition:none; } }
 </style>
 </head>
 <body>
@@ -126,7 +122,8 @@
 <div class="pagina">
   <header>
     <a class="marca" href="../"><svg class="relogio" aria-hidden="true"><use href="#s-relogio"/></svg>Depois das Dez</a>
-    <nav id="nav" hidden><button class="btn sec mini" id="btn-dados">Meus dados</button><button class="btn sec mini sair" id="btn-sair">Sair</button></nav>
+    <nav id="nav" aria-label="Sua conta" hidden><button type="button" id="aba-conta">Meus jogos</button><button type="button" id="aba-dados">Meus dados</button></nav>
+    <button class="btn sec mini sair" id="btn-sair" hidden>Sair</button>
   </header>
   <main>
     <div class="recado" id="recado" role="status" hidden></div>
@@ -187,29 +184,40 @@
         <label class="campo">Senha nova (8 caracteres ou mais)<span class="senha"><input name="senha" type="password" autocomplete="new-password"><button type="button">Mostrar</button></span></label>
         <button class="btn">Salvar a senha</button>
       </form>
+      <button type="button" class="btn sec" id="btn-cancela-senha" hidden>Cancelar</button>
     </section>
 
     <section id="v-conta" hidden>
-      <div class="ola"><h1>Oi, <em id="ola"></em></h1><p id="ola-sub"></p></div>
+      <div class="titulo"><h1>Meus jogos</h1><p id="ola"></p></div>
       <div class="mao" id="jogos"></div>
     </section>
 
-    <section class="painel" id="v-dados" hidden>
-      <h1>Meus dados</h1>
-      <div class="dados">
-        <dl>
-          <div><dt>E-mail</dt><dd id="d-email"></dd></div>
-          <div><dt>Celular</dt><dd id="d-cel"></dd><button class="elo" id="btn-cel">Trocar</button></div>
-          <div><dt>Senha</dt><dd>••••••••</dd><button class="elo" id="btn-trocar">Trocar</button></div>
-          <div><dt>CPF</dt><dd id="d-cpf"></dd></div>
-          <div><dt>Nascimento</dt><dd id="d-nasc"></dd></div>
-        </dl>
-        <form id="f-telefone" novalidate hidden>
-          <div class="junto"><label class="campo">Celular novo<input name="telefone" type="tel" inputmode="tel" maxlength="15" autocomplete="tel-national"></label><button class="btn mini" style="min-height:47px">Salvar</button></div>
-        </form>
+    <section id="v-dados" hidden>
+      <div class="titulo"><h1>Meus dados</h1><p>Confira e altere o que precisar.</p></div>
+      <div class="fichas">
+        <div class="ficha">
+          <h2>Acesso e contato</h2>
+          <div class="item"><div><small>E-mail</small><b id="d-email"></b></div></div>
+          <div class="item"><div><small>Senha</small><b>••••••••</b></div><button type="button" class="btn sec mini" id="btn-trocar" aria-label="Alterar a senha">Alterar</button></div>
+          <div class="item"><div><small>Celular</small><b id="d-cel"></b></div><button type="button" class="btn sec mini" data-abre="f-telefone" aria-label="Alterar o celular">Alterar</button></div>
+          <form id="f-telefone" novalidate hidden>
+            <label class="campo">Celular novo<input name="telefone" type="tel" inputmode="tel" maxlength="15" autocomplete="tel-national"></label>
+            <div class="acoes"><button type="button" class="btn sec mini cancela">Cancelar</button><button class="btn mini">Salvar</button></div>
+          </form>
+        </div>
+        <div class="ficha">
+          <h2>Quem é você</h2>
+          <div class="item"><div><small>Nome</small><b id="d-nome"></b></div><button type="button" class="btn sec mini" data-abre="f-nome" aria-label="Alterar o nome">Alterar</button></div>
+          <form id="f-nome" novalidate hidden>
+            <label class="campo">Nome completo<input name="nome" autocomplete="name" maxlength="80"></label>
+            <div class="acoes"><button type="button" class="btn sec mini cancela">Cancelar</button><button class="btn mini">Salvar</button></div>
+          </form>
+          <div class="item"><div><small>CPF</small><b id="d-cpf"></b></div><span class="fixo">Não muda</span></div>
+          <div class="item"><div><small>Nascimento</small><b id="d-nasc"></b></div><span class="fixo">Não muda</span></div>
+        </div>
       </div>
-      <button class="btn" id="btn-voltar">Voltar aos jogos</button>
-      <div class="elos rodape"><a href="../privacidade/">Privacidade</a><button class="elo" id="btn-excluir">Excluir a conta</button></div>
+      <div class="fim"><p>CPF ou nascimento errado? Escreva para <a href="mailto:cardoso.devgamer@outlook.com">cardoso.devgamer@outlook.com</a>.</p>
+        <div><a href="../privacidade/">Política de privacidade</a><button type="button" class="elo" id="btn-excluir">Excluir minha conta</button></div></div>
     </section>
 
     <section class="painel" id="v-excluir" hidden>
@@ -234,7 +242,9 @@ let db, emailPendente = '';
 /* ============ TELAS E RECADOS ============ */
 function ver(nome) {
   document.querySelectorAll('main > section, #v-carregando').forEach(s => { s.hidden = s.id !== 'v-' + nome; });
-  document.body.dataset.ver = nome; $('nav').hidden = !['conta', 'dados'].includes(nome); $('btn-dados').hidden = nome === 'dados';
+  document.body.dataset.ver = nome; const dentro = ['conta', 'dados'].includes(nome);
+  $('nav').hidden = $('btn-sair').hidden = !dentro;
+  ['conta', 'dados'].forEach(a => $('aba-' + a).toggleAttribute('aria-current', a === nome));
   scrollTo(0, 0);
 }
 function recado(texto, erro) {
@@ -350,21 +360,29 @@ enviar('f-recuperar', async d => {
 
 enviar('f-senha', async d => {
   ok(await db.auth.updateUser({ password: d.senha }));
-  $('f-senha').reset(); await abrirConta(); recado('Senha trocada.');
+  $('f-senha').reset(); await abrirConta(); if (!$('btn-cancela-senha').hidden) ver('dados'); recado('Senha trocada.');
 });
 
-enviar('f-telefone', async d => {
+async function salvarFicha(campos, aviso) {
   const { data } = await db.auth.getUser();
-  ok(await db.from('ddd_contas').update({ telefone: soNum(d.telefone) }).eq('user_id', data.user.id));
-  $('d-cel').textContent = fTel(soNum(d.telefone)); $('f-telefone').hidden = true;
-  recado('Celular salvo.');
-});
+  ok(await db.from('ddd_contas').update(campos).eq('user_id', data.user.id));
+  await abrirConta(); ver('dados'); recado(aviso);
+}
+enviar('f-telefone', d => salvarFicha({ telefone: soNum(d.telefone) }, 'Celular salvo.'));
+enviar('f-nome', d => salvarFicha({ nome: d.nome.trim() }, 'Nome salvo.'));
 
-$('btn-cel').addEventListener('click', () => { $('f-telefone').hidden = !$('f-telefone').hidden; if (!$('f-telefone').hidden) $('f-telefone').telefone.focus(); });
+// alterar nome e celular: o campo abre logo abaixo da linha
+function fecharEdicao() { document.querySelectorAll('.ficha form').forEach(f => { f.hidden = true; }); }
+document.querySelectorAll('[data-abre]').forEach(b => b.addEventListener('click', () => {
+  const f = $(b.dataset.abre), abrir = f.hidden;
+  recado(''); fecharEdicao(); f.hidden = !abrir;
+  if (abrir) { const c = f.elements[0]; c.value = c.name === 'nome' ? $('d-nome').textContent : $('d-cel').textContent; c.focus(); c.select(); }
+}));
+document.querySelectorAll('.cancela').forEach(b => b.addEventListener('click', () => { recado(''); fecharEdicao(); }));
+$('btn-cancela-senha').addEventListener('click', () => { recado(''); $('f-senha').reset(); ver('dados'); });
 $('btn-excluir').addEventListener('click', () => { recado(''); $('f-excluir').reset(); ver('excluir'); });
 $('btn-ficar').addEventListener('click', () => { recado(''); ver('dados'); });
-$('btn-dados').addEventListener('click', () => { recado(''); ver('dados'); });
-$('btn-voltar').addEventListener('click', () => { recado(''); ver('conta'); });
+['conta', 'dados'].forEach(a => $('aba-' + a).addEventListener('click', () => { recado(''); fecharEdicao(); ver(a); }));
 enviar('f-excluir', async d => {
   const { error } = await db.auth.signInWithPassword({ email: $('d-email').textContent, password: d.senha });
   if (error && error.code === 'invalid_credentials') return recado('Senha incorreta. A conta não foi excluída.', true);
@@ -374,7 +392,7 @@ enviar('f-excluir', async d => {
   DDD.esquecerCartas(); $('f-excluir').reset(); ver('entrar'); recado('Conta excluída. Seus dados foram apagados.');
 }, true);
 
-$('btn-trocar').addEventListener('click', () => { recado(''); ver('senha'); });
+$('btn-trocar').addEventListener('click', () => { recado(''); $('btn-cancela-senha').hidden = false; ver('senha'); });
 document.querySelectorAll('.sair').forEach(b => b.addEventListener('click', async () => {
   await db.auth.signOut({ scope: 'local' }); // sai só deste aparelho
   DDD.esquecerCartas(); recado(''); ver('entrar');
@@ -383,9 +401,9 @@ document.querySelectorAll('.sair').forEach(b => b.addEventListener('click', asyn
 /* ============ MINHA CONTA ============ */
 // cor e símbolo de cada jogo, os mesmos da vitrine
 const CARTAS = {
-  'sem-juizo': { cor: '#ff5f8f', simbolo: '#s-chama', para: 'Casal, 2 jogadores', niveis: ['Esquenta', 'Chama', 'Incêndio'], memoria: 'semjuizo:' },
-  'coragem-ou-dose': { cor: '#ffc46b', simbolo: '#s-dose', para: 'Festa, 3 a 10 jogadores', niveis: ['Sóbrio', 'Alegre', 'Perdeu a Linha'], memoria: 'coragemoudose:' },
-  'mao-na-consciencia': { cor: '#8a6bff', simbolo: '#s-nunca', para: 'Festa ou casal, 2 ou mais', niveis: ['Ficha Limpa', 'Ficha Suja', 'Réu Confesso'], memoria: 'maonaconsciencia:' }
+  'sem-juizo': { cor: '#ff5f8f', simbolo: '#s-chama', para: 'Para o casal', sobre: 'Verdade ou desafio a dois. Começa leve e vai esquentando.', memoria: 'semjuizo:' },
+  'coragem-ou-dose': { cor: '#ffc46b', simbolo: '#s-dose', para: 'De 3 a 10 pessoas', sobre: 'A carta sorteia alguém e faz um desafio. Cumpre, ou bebe.', memoria: 'coragemoudose:' },
+  'mao-na-consciencia': { cor: '#8a6bff', simbolo: '#s-nunca', para: '2 pessoas ou mais', sobre: 'O jogo do "eu nunca". Quem já fez, paga a prenda.', memoria: 'maonaconsciencia:' }
 };
 // há partida parada neste aparelho?
 function emAndamento(id, c) {
@@ -405,22 +423,23 @@ async function abrirConta() {
     return ver('criar');
   }
   try { localStorage.setItem('ddd:maior', '1'); } catch (e) {}
-  $('ola').textContent = conta.nome.split(' ')[0];
+  $('d-nome').textContent = conta.nome;
   $('d-email').textContent = user.email; $('d-cpf').textContent = conta.cpf_mascara; $('d-nasc').textContent = conta.nascimento.split('-').reverse().join('/');
-  $('d-cel').textContent = $('f-telefone').telefone.value = fTel(conta.telefone);
+  $('d-cel').textContent = fTel(conta.telefone);
   const tem = new Set(meus.map(a => a.jogo));
-  $('ola-sub').textContent = tem.size === jogos.length ? 'Todos os jogos estão completos. Qual vai ser hoje?' : tem.size ? 'Escolha uma carta para jogar.' : 'O primeiro nível de cada jogo já é seu. Escolha uma carta.';
-  $('jogos').replaceChildren(...jogos.filter(j => CARTAS[j.id]).map(j => {
-    const c = CARTAS[j.id], completo = tem.has(j.id), a = document.createElement('a');
-    a.href = '../' + j.id + '/'; a.className = completo ? 'completo' : ''; a.style.setProperty('--c', c.cor);
-    a.innerHTML = '<span class="verso" aria-hidden="true"><svg><use href="' + c.simbolo + '"/></svg><b></b></span>' +
-      '<span class="info"><b class="nome"></b><small>' + c.para + '</small><span class="niveis">' +
-      c.niveis.map((n, i) => '<span' + (i && !completo ? ' class="fechado"><svg role="img" aria-label="bloqueado"><use href="#s-cadeado"/></svg>' : '>') + n + '</span>').join('') +
-      '</span></span><span class="jogar">' + (emAndamento(j.id, c) ? 'Continuar' : 'Jogar') + '</span>';
-    a.querySelectorAll('b').forEach(b => { b.textContent = j.nome; });
-    return a;
+  $('ola').textContent = 'Oi, ' + conta.nome.split(' ')[0] + '. ' + (tem.size === jogos.length ? 'Está tudo liberado, é só escolher.' : 'O primeiro nível de todos já está liberado.');
+  $('jogos').replaceChildren(...Object.keys(CARTAS).filter(id => jogos.some(j => j.id === id)).map(id => {
+    const c = CARTAS[id], parada = emAndamento(id, c), t = document.createElement('article');
+    t.className = 'jogo'; t.style.setProperty('--c', c.cor);
+    t.innerHTML = '<div class="verso" aria-hidden="true"><svg><use href="' + c.simbolo + '"/></svg></div><div class="info"><h2></h2><p class="para">' + c.para + '</p><p class="sobre">' + c.sobre + '</p>' +
+      (parada ? '<p class="estado">Você tem uma partida parada.</p>' : tem.has(id) ? '<p class="estado">3 níveis liberados</p>' : '<p class="estado falta">1 de 3 níveis. <a href="../#liberar">Liberar os outros</a></p>') +
+      '<div class="acoes">' + (parada ? '<a class="btn" href="../' + id + '/?continuar">Continuar</a><a class="btn sec" href="../' + id + '/">Nova partida</a>' : '<a class="btn" href="../' + id + '/">Jogar</a>') + '</div></div>';
+    const nome = jogos.find(j => j.id === id).nome;
+    t.querySelector('h2').textContent = nome;
+    t.querySelectorAll('.btn').forEach(b => b.setAttribute('aria-label', b.textContent + ', ' + nome));
+    return t;
   }));
-  $('f-telefone').hidden = true;
+  fecharEdicao();
   ver('conta');
 }
 

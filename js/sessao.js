@@ -24,6 +24,8 @@ const DDD = (() => {
   // Destrava os níveis comprados: na hora com a cópia do aparelho (vale sem internet) e confere no banco em seguida.
   // naInicial() diz se dá para recarregar sem derrubar uma partida.
   function destravar(jogo, niveis, naInicial) {
+    const voltar = document.querySelector('a.voltar');
+    if (voltar && ler(SESSAO)) { voltar.href = BASE + 'conta/'; voltar.textContent = '← Meus jogos'; }
     const guardado = ler(CARTAS + jogo);
     if (guardado) JSON.parse(guardado).forEach(n => Object.assign(niveis[n.nivel], n.conteudo, { bloqueado: false }));
     if (!guardado && !ler(SESSAO)) return;

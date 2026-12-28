@@ -754,6 +754,9 @@ if (M.nomes) [0, 1].forEach(i => {
   if (b) b.click();
 });
 if (M.jogo) $('btn-continuar').classList.remove('oculto');
+
+// veio de Meus jogos com ?continuar: volta direto para a partida parada
+if (new URLSearchParams(location.search).has('continuar') && !$('btn-continuar').classList.contains('oculto')) $('btn-continuar').click();
 </script>
 </body>
 </html>
