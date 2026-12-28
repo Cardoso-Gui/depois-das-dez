@@ -53,15 +53,22 @@
   header .marca { align-self:center; }
   header { display:flex; align-items:center; justify-content:space-between; min-height:40px; }
   /* minha conta: as cartas dos jogos na mesa, os dados em segundo plano */
-  body[data-ver=conta] .pagina { max-width:980px; }
-  #v-conta { display:flex; flex-direction:column; gap:22px; }
-  .ola { text-align:center; } .ola h1 { font-size:clamp(2.3rem, 9vw, 3.6rem); }
+  body[data-ver=conta] .pagina, body[data-ver=dados] .pagina { max-width:1120px; }
+  .marca { white-space:nowrap; } nav { display:flex; gap:8px; }
+  @media (max-width:430px) { header .marca { font-size:1rem; gap:6px; } header .marca svg { width:24px; height:24px; } nav { gap:6px; } nav .btn.mini { padding:8px 12px; font-size:.82rem; } } #v-dados { width:100%; max-width:480px; margin:0 auto; }
+  #v-conta { display:flex; flex-direction:column; gap:clamp(16px, 4vh, 44px); }
+  .ola h1 { font-size:clamp(2.1rem, 8.5vw, 2.7rem); }
   .ola em { font-style:normal; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .ola p { text-wrap:balance; margin-top:8px; color:var(--suave); font-size:clamp(.98rem, 2.4vw, 1.12rem); }
-  .mao { display:flex; justify-content:center; gap:clamp(8px, 2.6vw, 30px); padding:10px 0 4px; }
-  .mao a { flex:0 1 210px; min-width:0; text-decoration:none; text-align:center; display:flex; flex-direction:column; gap:14px; transition:transform .25s cubic-bezier(.3,.7,.3,1); }
-  .mao a:nth-child(1) { transform:rotate(-4deg) translateY(6px); } .mao a:nth-child(3) { transform:rotate(4deg) translateY(6px); }
-  .mao a:hover, .mao a:focus-visible { transform:translateY(-10px); }
+  .ola p { text-wrap:balance; margin-top:6px; color:var(--suave); }
+  /* celular: um jogo por linha */
+  .mao { display:flex; flex-direction:column; gap:clamp(12px, 2.6vh, 24px); }
+  .mao a { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:16px; text-decoration:none; }
+  .mao .verso { width:clamp(66px, 11.5vh, 100px); transition:transform .35s cubic-bezier(.3,.7,.3,1), box-shadow .35s; } .mao a:nth-child(odd) .verso { transform:rotate(-4deg); } .mao a:nth-child(even) .verso { transform:rotate(4deg); }
+  .mao .verso b { display:none; }
+  .info { min-width:0; display:flex; flex-direction:column; gap:3px; } .info .nome { font:600 1.2rem/1.12 'Fraunces', Georgia, serif; } .info small { color:var(--suave); font-size:.82rem; }
+  .niveis { display:flex; flex-wrap:wrap; gap:0 9px; margin-top:3px; font-size:.78rem; font-weight:700; color:color-mix(in srgb, var(--c) 62%, #fff); }
+  .niveis > span { display:inline-flex; align-items:center; gap:3px; white-space:nowrap; } .niveis svg { width:12px; height:12px; } .fechado { color:var(--suave); font-weight:500; }
+  .jogar { padding:10px 15px; border-radius:999px; font-weight:800; font-size:.88rem; color:#140c1c; background:linear-gradient(120deg, color-mix(in srgb, var(--c) 50%, #fff), var(--c)); }
   .verso { position:relative; aspect-ratio:5/7; border-radius:clamp(14px, 4vw, 22px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8%; padding:12%; color:color-mix(in srgb, var(--c) 60%, #fff);
            background:repeating-linear-gradient(45deg, rgba(255,255,255,.055) 0 2px, transparent 2px 13px), repeating-linear-gradient(-45deg, rgba(255,255,255,.055) 0 2px, transparent 2px 13px), linear-gradient(160deg, color-mix(in srgb, var(--c) 30%, #161222), #14111f 75%);
            border:1.5px solid color-mix(in srgb, var(--c) 45%, transparent); }
@@ -70,20 +77,23 @@
   .verso::after { content:''; position:absolute; inset:clamp(5px, 1.4vw, 9px); border-radius:clamp(10px, 3vw, 15px); border:1px solid color-mix(in srgb, var(--c) 45%, transparent); pointer-events:none; }
   .verso svg { width:52%; aspect-ratio:1; } .simbolo { fill:none; stroke:currentColor; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
   .verso b { font-family:'Fraunces', Georgia, serif; font-weight:600; font-size:clamp(.92rem, 3.9vw, 1.45rem); line-height:1.12; letter-spacing:-.01em; min-height:2.24em; display:grid; place-items:center; color:var(--tinta); }
-  .mao small { align-self:center; font-size:clamp(.72rem, 2.9vw, .84rem); font-weight:700; color:var(--suave); }
-  .completo small { color:color-mix(in srgb, var(--c) 55%, #fff); }
   .dados { border:1px solid var(--borda); background:var(--vidro); border-radius:22px; padding:16px 20px; }
-  .dados dl { margin-top:6px; }
   .dados dl > div { display:flex; align-items:center; gap:14px; min-height:42px; font-size:.95rem; } .dados dl > div + div { border-top:1px solid rgba(255,255,255,.07); }
   dt { color:var(--suave); width:6.4em; flex:none; } dd { flex:1; min-width:0; overflow-wrap:anywhere; }
   .dados form { padding-top:12px; border-top:1px solid rgba(255,255,255,.07); }
   .rodape { font-size:.85rem; }
-  @media (min-width:760px) {
-    .mao a { flex-basis:min(210px, 21vh); } #v-conta { gap:16px; } .mao small { margin-top:-2px; }
-    .dados { padding:18px 26px; } .dados dl { display:grid; grid-template-columns:1fr 1fr; column-gap:44px; } .dados dl > div + div { border-top:0; } .dados dl > div { border-bottom:1px solid rgba(255,255,255,.07); } .dados dl > div:nth-child(5) { border-bottom:0; } 
-    .dados form { max-width:420px; border:0; }
+  /* tela larga: as três cartas grandes, abertas na mesa */
+  @media (min-width:820px) {
+    .ola { text-align:center; } .ola h1 { font-size:clamp(2.6rem, 7.4vh, 4.2rem); } .ola p { font-size:1.12rem; }
+    .mao { flex-direction:row; justify-content:center; gap:clamp(12px, 5vw, 84px); }
+    .mao a { --l:min(262px, 31vh); width:max(var(--l), 268px); display:flex; flex-direction:column; gap:0; text-align:center; }
+    .mao .verso { width:var(--l); align-self:center; } .mao .verso b { text-wrap:balance; } .mao .verso b { display:grid; }
+    .mao a:nth-child(1) .verso { transform:rotate(-5deg) translateY(10px); } .mao a:nth-child(2) .verso { transform:none; } .mao a:nth-child(3) .verso { transform:rotate(5deg) translateY(10px); }
+    .mao a:hover .verso, .mao a:focus-visible .verso { transform:translateY(-12px) scale(1.03); }
+    .info { align-items:center; margin:clamp(22px, 4vh, 36px) 0 clamp(12px, 2vh, 18px); } .info .nome { display:none; } .info small { font-size:.92rem; } .niveis { justify-content:center; font-size:.86rem; }
+    .jogar { padding:12px 34px; font-size:1rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .mao a { transition:none; } }
+  @media (prefers-reduced-motion: reduce) { .mao .verso { transition:none; } }
   .junto { display:flex; gap:8px; align-items:flex-end; } .junto .campo { flex:1; }
 </style>
 </head>
@@ -108,12 +118,15 @@
   <symbol id="s-nunca" viewBox="0 0 100 100">
     <path class="simbolo" d="M33 54V28a5 5 0 0 1 10 0v20M43 46V20a5 5 0 0 1 10 0v26M53 46V24a5 5 0 0 1 10 0v26M63 52V34a5 5 0 0 1 10 0v30c0 16-9 26-22 26-11 0-17-5-24-16l-8-14a5 5 0 0 1 8-6l3 4"/>
   </symbol>
+  <symbol id="s-cadeado" viewBox="0 0 100 100">
+    <path class="simbolo" d="M28 46h44v38H28z"/><path class="simbolo" d="M37 46V33a13 13 0 0 1 26 0v13"/><path class="simbolo" d="M50 60v10"/>
+  </symbol>
 </svg>
 <div class="luz a"></div><div class="luz b"></div>
 <div class="pagina">
   <header>
     <a class="marca" href="../"><svg class="relogio" aria-hidden="true"><use href="#s-relogio"/></svg>Depois das Dez</a>
-    <button class="btn sec mini sair" id="btn-sair" hidden>Sair</button>
+    <nav id="nav" hidden><button class="btn sec mini" id="btn-dados">Meus dados</button><button class="btn sec mini sair" id="btn-sair">Sair</button></nav>
   </header>
   <main>
     <div class="recado" id="recado" role="status" hidden></div>
@@ -179,8 +192,11 @@
     <section id="v-conta" hidden>
       <div class="ola"><h1>Oi, <em id="ola"></em></h1><p id="ola-sub"></p></div>
       <div class="mao" id="jogos"></div>
+    </section>
+
+    <section class="painel" id="v-dados" hidden>
+      <h1>Meus dados</h1>
       <div class="dados">
-        <h2>Seus dados</h2>
         <dl>
           <div><dt>E-mail</dt><dd id="d-email"></dd></div>
           <div><dt>Celular</dt><dd id="d-cel"></dd><button class="elo" id="btn-cel">Trocar</button></div>
@@ -192,6 +208,7 @@
           <div class="junto"><label class="campo">Celular novo<input name="telefone" type="tel" inputmode="tel" maxlength="15" autocomplete="tel-national"></label><button class="btn mini" style="min-height:47px">Salvar</button></div>
         </form>
       </div>
+      <button class="btn" id="btn-voltar">Voltar aos jogos</button>
       <div class="elos rodape"><a href="../privacidade/">Privacidade</a><button class="elo" id="btn-excluir">Excluir a conta</button></div>
     </section>
 
@@ -217,7 +234,7 @@ let db, emailPendente = '';
 /* ============ TELAS E RECADOS ============ */
 function ver(nome) {
   document.querySelectorAll('main > section, #v-carregando').forEach(s => { s.hidden = s.id !== 'v-' + nome; });
-  document.body.dataset.ver = nome; $('btn-sair').hidden = nome !== 'conta';
+  document.body.dataset.ver = nome; $('nav').hidden = !['conta', 'dados'].includes(nome); $('btn-dados').hidden = nome === 'dados';
   scrollTo(0, 0);
 }
 function recado(texto, erro) {
@@ -345,7 +362,9 @@ enviar('f-telefone', async d => {
 
 $('btn-cel').addEventListener('click', () => { $('f-telefone').hidden = !$('f-telefone').hidden; if (!$('f-telefone').hidden) $('f-telefone').telefone.focus(); });
 $('btn-excluir').addEventListener('click', () => { recado(''); $('f-excluir').reset(); ver('excluir'); });
-$('btn-ficar').addEventListener('click', () => { recado(''); ver('conta'); });
+$('btn-ficar').addEventListener('click', () => { recado(''); ver('dados'); });
+$('btn-dados').addEventListener('click', () => { recado(''); ver('dados'); });
+$('btn-voltar').addEventListener('click', () => { recado(''); ver('conta'); });
 enviar('f-excluir', async d => {
   const { error } = await db.auth.signInWithPassword({ email: $('d-email').textContent, password: d.senha });
   if (error && error.code === 'invalid_credentials') return recado('Senha incorreta. A conta não foi excluída.', true);
@@ -363,7 +382,15 @@ document.querySelectorAll('.sair').forEach(b => b.addEventListener('click', asyn
 
 /* ============ MINHA CONTA ============ */
 // cor e símbolo de cada jogo, os mesmos da vitrine
-const CARTAS = { 'sem-juizo': ['#ff5f8f', '#s-chama'], 'coragem-ou-dose': ['#ffc46b', '#s-dose'], 'mao-na-consciencia': ['#8a6bff', '#s-nunca'] };
+const CARTAS = {
+  'sem-juizo': { cor: '#ff5f8f', simbolo: '#s-chama', para: 'Casal, 2 jogadores', niveis: ['Esquenta', 'Chama', 'Incêndio'], memoria: 'semjuizo:' },
+  'coragem-ou-dose': { cor: '#ffc46b', simbolo: '#s-dose', para: 'Festa, 3 a 10 jogadores', niveis: ['Sóbrio', 'Alegre', 'Perdeu a Linha'], memoria: 'coragemoudose:' },
+  'mao-na-consciencia': { cor: '#8a6bff', simbolo: '#s-nunca', para: 'Festa ou casal, 2 ou mais', niveis: ['Ficha Limpa', 'Ficha Suja', 'Réu Confesso'], memoria: 'maonaconsciencia:' }
+};
+// há partida parada neste aparelho?
+function emAndamento(id, c) {
+  try { return !!JSON.parse(localStorage.getItem(c.memoria + new URL('../' + id + '/', location).pathname)).jogo; } catch (e) { return false; }
+}
 async function abrirConta() {
   const { data: { user }, error } = await db.auth.getUser();
   if (error || !user) { ver('entrar'); if (error && error.name === 'AuthRetryableFetchError') recado('Sem conexão. Confira a internet e tente de novo.', true); return; }
@@ -383,13 +410,15 @@ async function abrirConta() {
   $('d-cel').textContent = $('f-telefone').telefone.value = fTel(conta.telefone);
   const tem = new Set(meus.map(a => a.jogo));
   $('ola-sub').textContent = tem.size === jogos.length ? 'Todos os jogos estão completos. Qual vai ser hoje?' : tem.size ? 'Escolha uma carta para jogar.' : 'O primeiro nível de cada jogo já é seu. Escolha uma carta.';
-  $('jogos').replaceChildren(...jogos.map(j => {
-    const [cor, simbolo] = CARTAS[j.id] || ['var(--ouro)', '#s-relogio'], completo = tem.has(j.id);
-    const a = document.createElement('a'), c = document.createElement('span'), n = document.createElement('b'), e = document.createElement('small');
-    a.href = '../' + j.id + '/'; a.className = completo ? 'completo' : ''; a.style.setProperty('--c', cor);
-    c.className = 'verso'; c.innerHTML = '<svg aria-hidden="true"><use href="' + simbolo + '"/></svg>';
-    n.textContent = j.nome; e.textContent = completo ? 'Completo' : 'Primeiro nível';
-    c.append(n); a.append(c, e); return a;
+  $('jogos').replaceChildren(...jogos.filter(j => CARTAS[j.id]).map(j => {
+    const c = CARTAS[j.id], completo = tem.has(j.id), a = document.createElement('a');
+    a.href = '../' + j.id + '/'; a.className = completo ? 'completo' : ''; a.style.setProperty('--c', c.cor);
+    a.innerHTML = '<span class="verso" aria-hidden="true"><svg><use href="' + c.simbolo + '"/></svg><b></b></span>' +
+      '<span class="info"><b class="nome"></b><small>' + c.para + '</small><span class="niveis">' +
+      c.niveis.map((n, i) => '<span' + (i && !completo ? ' class="fechado"><svg role="img" aria-label="bloqueado"><use href="#s-cadeado"/></svg>' : '>') + n + '</span>').join('') +
+      '</span></span><span class="jogar">' + (emAndamento(j.id, c) ? 'Continuar' : 'Jogar') + '</span>';
+    a.querySelectorAll('b').forEach(b => { b.textContent = j.nome; });
+    return a;
   }));
   $('f-telefone').hidden = true;
   ver('conta');
